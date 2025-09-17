@@ -1,6 +1,8 @@
 package com.example.lab_week_03
 
 import android.os.Bundle
+import android.widget.Button
+import androidx.navigation.fragment.findNavController
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -35,6 +37,14 @@ class DetailFragment : Fragment() {
                 coffeeTitle?.text = getString(R.string.latte_title)
                 coffeeDesc?.text = getString(R.string.latte_desc)
             }
+            CoffeeType.CAPPUCINO -> {
+                coffeeTitle?.text = getString(R.string.cappucino_title)
+                coffeeDesc?.text = getString(R.string.cappucino_desc)
+            }
+            CoffeeType.MACCHIATO -> {
+                coffeeTitle?.text = getString(R.string.macchiato_title)
+                coffeeDesc?.text = getString(R.string.macchiato_desc)
+            }
         }
     }
 
@@ -45,9 +55,17 @@ class DetailFragment : Fragment() {
             R.id.affogato -> CoffeeType.AFFOGATO
             R.id.americano -> CoffeeType.AMERICANO
             R.id.latte -> CoffeeType.LATTE
+            R.id.cappucino -> CoffeeType.CAPPUCINO
+            R.id.macchiato -> CoffeeType.MACCHIATO
             else -> null
         }
         coffeeType?.let { setCoffeeData(it) }
+
+        val btnBack = view.findViewById<Button>(R.id.btn_back)
+        btnBack?.setOnClickListener {
+            // Gunakan extension function findNavController dari view
+            findNavController().navigateUp()
+        }
     }
 
 
@@ -65,7 +83,7 @@ class DetailFragment : Fragment() {
     }
 
     enum class CoffeeType(val id: Int) {
-        AFFOGATO(1), AMERICANO(2), LATTE(3)
+        AFFOGATO(1), AMERICANO(2), LATTE(3), CAPPUCINO(4), MACCHIATO(5)
         // Tambahkan jenis kopi lain sesuai kebutuhan
     }
 }

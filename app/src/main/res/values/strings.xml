@@ -12,6 +12,12 @@ extraction.)</string>
     <string name="latte_desc">A tall, mild \'milk coffee\' (about 150-300 ml). An
 espresso with steamed milk and only a little milk foam poured over it. Serve in a
 latte glass or a coffee cup. Flavored syrup can be added.</string>
+    <!-- CAPPUCCINO -->
+    <string name="cappucino_title">CAPPUCCINO</string>
+    <string name="cappucino_desc">Espresso with steamed milk and milk foam (about 150-200 ml). Traditionally served in a small cup. Stronger than a latte but smoother than an espresso.</string>
+    <!-- MACCHIATO -->
+    <string name="macchiato_title">MACCHIATO</string>
+    <string name="macchiato_desc">Espresso stained with a small amount of steamed milk foam. Served in an espresso cup. Strong espresso flavor with a hint of milk.</string>
     <string name="coffee_list">Coffee List</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
