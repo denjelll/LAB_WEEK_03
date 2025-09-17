@@ -40,9 +40,16 @@ class DetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val coffeeType = arguments?.getSerializable(COFFEE_ID) as? CoffeeType
+        val coffeeId = arguments?.getInt(COFFEE_ID)
+        val coffeeType = when (coffeeId) {
+            R.id.affogato -> CoffeeType.AFFOGATO
+            R.id.americano -> CoffeeType.AMERICANO
+            R.id.latte -> CoffeeType.LATTE
+            else -> null
+        }
         coffeeType?.let { setCoffeeData(it) }
     }
+
 
 
 
