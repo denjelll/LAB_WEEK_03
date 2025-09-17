@@ -53,10 +53,20 @@ class ListFragment : Fragment(), View.OnClickListener {
     }
 
     override fun onClick(v: View?) {
-        v?.let {
-            coffee -> coffeeListener.onSelected(coffee.id)
+        v?.let { view ->
+            val coffeeType = when(view.id) {
+                R.id.affogato -> DetailFragment.CoffeeType.AFFOGATO
+                R.id.americano -> DetailFragment.CoffeeType.AMERICANO
+                R.id.latte -> DetailFragment.CoffeeType.LATTE
+                else -> null
+            }
+            coffeeType?.let {
+                coffeeListener.onSelected(it) // kirim enum, bukan Int
+            }
         }
     }
+
+
 
     companion object {
         private const val ARG_PARAM1 = "param1"
